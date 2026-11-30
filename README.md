@@ -1,5 +1,7 @@
 # skuggsja
 
+**Release:** [v0.3.2](https://github.com/0merUfuk/skuggsja/releases/tag/v0.3.2) is available for macOS, Linux and Windows. See [verification](VERIFICATION.md) for platform and data coverage.
+
 **A local-first Rewind for your AI coding agents.**
 
 `skuggsja` (from Old Norse *skuggsjá*, “mirror”) reads the histories already stored by Claude Code, Codex, Hermes Agent, Cursor, GitHub Copilot, Grok, Antigravity, Gemini CLI, Continue, Cline, Roo Code, and Aider, reduces them to privacy-safe aggregates, and opens an editorial report on loopback. It is a record of what survives on one machine, not an account-wide usage statement.
@@ -109,7 +111,7 @@ Normal future updates use `brew upgrade 0merUfuk/skuggsja/skuggsja`.
 
 ### Manual archives
 
-Download the matching v0.2.0 archive and `checksums.txt` from the [v0.2.0 release](https://github.com/0merUfuk/skuggsja/releases/tag/v0.2.0). Archives contain the executable, README and MIT license. Choose `amd64` for Intel/AMD 64-bit systems or `arm64` for Apple Silicon and other ARM64 systems. macOS and Linux use `.tar.gz`; Windows uses `.zip`. A checksummed build for an architecture is not evidence that real harness data was tested there.
+Download the matching v0.3.2 archive and `checksums.txt` from the [v0.3.2 release](https://github.com/0merUfuk/skuggsja/releases/tag/v0.3.2). Archives contain the executable, README and MIT license. Choose `amd64` for Intel/AMD 64-bit systems or `arm64` for Apple Silicon and other ARM64 systems. macOS and Linux use `.tar.gz`; Windows uses `.zip`. A checksummed build for an architecture is not evidence that real harness data was tested there.
 
 For Linux x86-64, verify the downloaded archive before extracting it. The checksum command must report `OK`:
 
@@ -120,7 +122,7 @@ sha256sum --check --ignore-missing checksums.txt
 Then install the executable in your user bin directory:
 
 ```sh
-tar -xzf skuggsja_0.2.0_linux_amd64.tar.gz skuggsja
+tar -xzf skuggsja_0.3.2_linux_amd64.tar.gz skuggsja
 install -Dm755 skuggsja "$HOME/.local/bin/skuggsja"
 "$HOME/.local/bin/skuggsja" version
 ```
@@ -130,14 +132,14 @@ Keep `~/.local/bin` on `PATH` to invoke `skuggsja` from any directory. For ARM64
 For Windows x86-64, compare the SHA-256 output with the archive's entry in `checksums.txt` before extraction:
 
 ```powershell
-Get-FileHash .\skuggsja_0.2.0_windows_amd64.zip -Algorithm SHA256
-Select-String -Path .\checksums.txt -Pattern 'skuggsja_0\.2\.0_windows_amd64\.zip$'
+Get-FileHash .\skuggsja_0.3.2_windows_amd64.zip -Algorithm SHA256
+Select-String -Path .\checksums.txt -Pattern 'skuggsja_0\.3\.2_windows_amd64\.zip$'
 ```
 
 Once the hashes match, ignoring letter case:
 
 ```powershell
-Expand-Archive .\skuggsja_0.2.0_windows_amd64.zip -DestinationPath .\skuggsja
+Expand-Archive .\skuggsja_0.3.2_windows_amd64.zip -DestinationPath .\skuggsja
 .\skuggsja\skuggsja.exe version
 ```
 
@@ -145,7 +147,7 @@ For Windows on ARM, select the `windows_arm64` archive. Move the executable to y
 
 ### Build from source
 
-From a checkout with Go 1.27.3 or a newer compatible toolchain:
+From a checkout with Go 1.27.4 or a newer compatible toolchain:
 
 ```sh
 CGO_ENABLED=0 go build -trimpath -o ./bin/skuggsja ./cmd/skuggsja
@@ -329,3 +331,5 @@ Browser verification uses a retained aggregate, the production loopback handler,
 ## License
 
 Skuggsja is available under the [MIT License](LICENSE).
+
+See [release scope](CLOSURE.md).

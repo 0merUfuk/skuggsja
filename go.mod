@@ -1,9 +1,9 @@
 module github.com/0merUfuk/skuggsja
 
-go 1.27.3
+go 1.27.4
 
 require (
-	github.com/klauspost/compress v1.20.0
+	github.com/klauspost/compress v1.20.2
 	github.com/spf13/cobra v1.10.2
 	golang.org/x/sys v0.48.0
 	modernc.org/sqlite v1.60.1
